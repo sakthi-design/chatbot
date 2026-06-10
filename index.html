@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookBot Recommender</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar for tuning results -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Tune Results</h2>
+            </div>
+            
+            <div class="filter-group">
+                <label>Genres</label>
+                <div class="custom-select-container" id="genres-select-container">
+                    <button class="select-btn" id="genres-btn">Select Genres</button>
+                    <div class="options-dropdown" id="genres-dropdown">
+                        <!-- Options populated dynamically by JS -->
+                    </div>
+                </div>
+                <div class="selected-tags" id="genres-tags"></div>
+            </div>
+
+            <div class="filter-group">
+                <label>Moods</label>
+                <div class="custom-select-container" id="moods-select-container">
+                    <button class="select-btn" id="moods-btn">Select Moods</button>
+                    <div class="options-dropdown" id="moods-dropdown">
+                        <!-- Options populated dynamically by JS -->
+                    </div>
+                </div>
+                <div class="selected-tags" id="moods-tags"></div>
+            </div>
+
+            <div class="filter-group">
+                <div class="slider-header">
+                    <label for="rating-slider">Minimum Rating</label>
+                    <span id="rating-val">4.0</span>
+                </div>
+                <input type="range" id="rating-slider" min="3.5" max="5.0" step="0.1" value="4.0">
+            </div>
+
+            <div class="filter-group">
+                <div class="slider-header">
+                    <label for="limit-slider">Recommendations</label>
+                    <span id="limit-val">6</span>
+                </div>
+                <input type="range" id="limit-slider" min="3" max="9" step="1" value="6">
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="hero">
+                <h1>BookBot Recommender</h1>
+                <p>Ask for a mood, topic, author style, or reading goal. The recommender uses TF-IDF vectors and cosine similarity to find books that match your prompt.</p>
+            </header>
+
+            <div class="content-layout">
+                <!-- Chat Panel (Left) -->
+                <section class="chat-section">
+                    <div class="chat-panel">
+                        <h3>Chat With BookBot</h3>
+                        <div class="textarea-wrapper">
+                            <label for="user-prompt">What should your next book feel like?</label>
+                            <textarea id="user-prompt" placeholder="Describe your reading mood...">I want an immersive fantasy with found family, adventure, and emotional depth.</textarea>
+                        </div>
+                        <button id="find-btn" class="primary-btn">Find books</button>
+                        <p class="suggestions-caption">
+                            <strong>Try prompts like:</strong> short mystery for a rainy weekend, thoughtful science fiction about identity, or practical book for building habits.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Recommendations (Right) -->
+                <section class="results-section">
+                    <h3>Recommendations</h3>
+                    <div class="results-grid" id="results-grid">
+                        <!-- Book cards populated dynamically by JS -->
+                        <div class="no-results" id="no-results-msg">
+                            No books matched those filters. Try lowering the rating or clearing a filter.
+                        </div>
+                        <div class="loading-state" id="loading-state">
+                            Calculating recommendations...
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
